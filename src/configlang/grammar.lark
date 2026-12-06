@@ -1,0 +1,20 @@
+start: declaration* value
+declaration: NAME ":" value
+
+?value: NUMBER -> number
+      | array
+      | dictionary
+      | reference
+
+array: "<<" [value ("," value)*] ">>"
+dictionary: "{" [entry ("," entry)*] "}"
+entry: NAME ":" value
+reference: "#" "(" NAME ")"
+
+NAME: /[_a-zA-Z][_a-zA-Z0-9]*/
+NUMBER: /[1-9][0-9]*(?![_a-zA-Z0-9])/
+COMMENT: /--[^\r\n]*/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
