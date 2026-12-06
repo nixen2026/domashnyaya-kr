@@ -77,7 +77,8 @@ class Evaluator(Transformer):
         for name, value in entries:
             if name in result:
                 raise ConfigurationError(
-                    name.line, name.column, f"поле {str(name)!r} задано повторно"
+                    name.line, name.column,
+                    f"поле {str(name)!r} задано повторно",
                 )
             result[str(name)] = value
         return result

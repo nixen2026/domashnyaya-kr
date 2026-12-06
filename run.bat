@@ -1,8 +1,8 @@
 @echo off
 setlocal
+set "CONFIG_PYTHON=python"
 if exist "%~dp0.venv\Scripts\python.exe" (
-    "%~dp0.venv\Scripts\python.exe" -X utf8 "%~dp0src\main.py" %*
-    exit /b
+    set "CONFIG_PYTHON=%~dp0.venv\Scripts\python.exe"
 )
-python -X utf8 "%~dp0src\main.py" %*
-exit /b
+"%CONFIG_PYTHON%" -X utf8 "%~dp0src\main.py" %*
+exit /b %errorlevel%
